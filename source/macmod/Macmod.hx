@@ -2,9 +2,20 @@ package macmod;
 
 class Macmod
 {
-    public static final VERSION:Float = 0.1;
+	public static final VERSION:Float = 0.2;
 
-    public static var INITIALIZED(default, null):Bool = false;
+	/**
+	 * Rounded variation of the `VERSION`
+     * variable for major update checking
+	 */
+	public static var RAW_VERSION(get, null):Float;
+
+	static function get_RAW_VERSION():Float
+	{
+		return Math.floor(VERSION);
+	}
+
+	public static var INITIALIZED(default, null):Bool = false;
 
 	public static var MOD_FOLDER(default, null):String;
 
@@ -14,6 +25,6 @@ class Macmod
 
 		MOD_FOLDER = modFolder;
 
-        trace('Initalized macmod v${VERSION}');
+		trace('Initalized macmod v${RAW_VERSION}');
 	}
 }
